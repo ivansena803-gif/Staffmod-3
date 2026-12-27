@@ -11,7 +11,7 @@ jobs:
           java-version: 25
       - run: unzip -q '*.zip'
       - run: |
-          sed -i 's/e\.hurtMarked = true;/if (e instanceof ServerPlayer p) p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(p));/' horizons_end/src/main/java/com/horizon/Spell.java
+          workflow -i 's/e\.hurtMarked = true;/if (e instanceof ServerPlayer p) p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(p));/' horizons_end/src/main/java/com/horizon/Spell.java
       - run: cd horizons_end && bash gradlew build --no-daemon
       - uses: actions/upload-artifact@v4
         with:
